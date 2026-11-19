@@ -12,7 +12,7 @@ import { practiceAreas } from '../data/practiceAreas';
 
 const stats = [
   { n: '20+', l: 'Years of experience' },
-  { n: '4.6', l: 'Google rating' },
+  { n: '4.6', l: 'Rating on Google' },
   { n: '6', l: 'Practice areas' },
 ];
 
@@ -98,10 +98,10 @@ const values = [
             <div data-reveal="left">
               <p class="mb-[14px] text-[clamp(12px,0.72vw,14px)] uppercase tracking-[0.32em] text-brass">Why Kagasoff</p>
               <h2 class="font-serif text-[clamp(26px,2.6vw,40px)] font-medium leading-[1.2] text-navy">
-                The firm with proven results and decades of experience.
+                Attorney-led counsel, start to finish.
               </h2>
               <p class="mt-[18px] max-w-[46ch] text-[clamp(15px,0.95vw,19px)] font-light leading-[1.75] text-ink">
-                Personalized care and honest counsel that’s trusted by hundreds of clients.
+                Personalized care and honest counsel, from the first call to the final resolution.
               </p>
               <a href="#about" class="lift mt-6 inline-block border-b border-brass pb-1.5 text-sm font-semibold tracking-[0.05em] text-brass">More about the firm →</a>
             </div>
@@ -164,6 +164,10 @@ const values = [
               <button class="deck-arrow" id="deckNext" type="button" aria-label="Next practice area">
                 <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg>
               </button>
+              <button class="deck-toggle" id="deckToggle" type="button" aria-label="Pause practice areas" hidden>
+                <svg class="deck-ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.5v11H4zM9.5 2.5H12v11H9.5z" /></svg>
+                <svg class="deck-ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5l9 5.5-9 5.5z" /></svg>
+              </button>
             </div>
           </div>
         </div>
@@ -203,7 +207,16 @@ const values = [
       }
 
       function setDots() {
-        [...dotsEl!.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+        [...dotsEl!.children].forEach((d, i) => {
+          d.classList.toggle('on', i === cur);
+          if (i === cur) d.setAttribute('aria-current', 'true');
+          else d.removeAttribute('aria-current');
+        });
+        // Only the top card can be seen, so only it may take keyboard focus
+        // or be read out; the cards stacked behind it are inert.
+        cards.forEach((c, i) => {
+          c.inert = i !== cur;
+        });
       }
 
       function go(next: number) {
@@ -246,11 +259,38 @@ const values = [
       nextBtn.addEventListener('click', () => go((cur + 1) % N));
       prevBtn.addEventListener('click', () => go((cur - 1 + N) % N));
 
-      let timer = setInterval(() => go((cur + 1) % N), 9000);
-      stage.addEventListener('mouseenter', () => clearInterval(timer));
-      stage.addEventListener('mouseleave', () => {
+      // Auto-advance, unless the visitor prefers reduced motion. Hover and
+      // keyboard focus pause it for a moment; the pause button (WCAG 2.2.2)
+      // stops it until they press play.
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const toggle = document.getElementById('deckToggle') as HTMLButtonElement | null;
+      let timer: ReturnType<typeof setInterval> | undefined;
+      let userPaused = false;
+      const start = () => {
+        if (reduceMotion || userPaused || timer) return;
         timer = setInterval(() => go((cur + 1) % N), 9000);
-      });
+      };
+      const stop = () => {
+        clearInterval(timer);
+        timer = undefined;
+      };
+
+      if (toggle && !reduceMotion) {
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          userPaused = !userPaused;
+          toggle.classList.toggle('is-paused', userPaused);
+          toggle.setAttribute('aria-label', userPaused ? 'Play practice areas' : 'Pause practice areas');
+          if (userPaused) stop();
+          else start();
+        });
+      }
+
+      start();
+      stage.addEventListener('mouseenter', stop);
+      stage.addEventListener('mouseleave', start);
+      stage.addEventListener('focusin', stop);
+      stage.addEventListener('focusout', start);
 
       setDots();
     })();

@@ -35,6 +35,18 @@ import { testimonials } from '../data/testimonials';
       ))
     }
   </div>
+  {/* Required with testimonials (Cal. Rules of Prof. Conduct 7.1 standards):
+      keep it next to the reviews, not only in the footer. */}
+  <div class="tcar-foot">
+    <p class="tcar-disclaimer">
+      Testimonials do not constitute a guarantee, warranty, or prediction regarding the outcome of
+      your legal matter.
+    </p>
+    <button type="button" class="tcar-toggle" aria-label="Pause reviews" hidden>
+      <svg class="tcar-ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.5v11H4zM9.5 2.5H12v11H9.5z" /></svg>
+      <svg class="tcar-ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5l9 5.5-9 5.5z" /></svg>
+    </button>
+  </div>
 </div>
 
 <script>
@@ -45,9 +57,13 @@ import { testimonials } from '../data/testimonials';
     if (slides.length < 2) return;
 
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const toggle = car.parentElement?.querySelector('.tcar-toggle') as HTMLButtonElement | null;
 
     let cur = 0;
     let timer: ReturnType<typeof setInterval> | undefined;
+    // Set by the pause button. Hover and focus pause only for a moment;
+    // this stays until the visitor presses play.
+    let userPaused = false;
 
     function advance() {
       const from = slides[cur];
@@ -69,13 +85,29 @@ import { testimonials } from '../data/testimonials';
     }
 
     function start() {
-      if (reduceMotion || timer) return;
+      if (reduceMotion || userPaused || timer) return;
       timer = setInterval(advance, 5500);
     }
 
     function stop() {
       clearInterval(timer);
       timer = undefined;
+    }
+
+    // WCAG 2.2.2: anything that moves on its own needs a way to stop it.
+    // Under reduced motion it never moves, so the button stays hidden.
+    if (toggle && !reduceMotion) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        userPaused = !userPaused;
+        toggle.classList.toggle('is-paused', userPaused);
+        toggle.setAttribute('aria-label', userPaused ? 'Play reviews' : 'Pause reviews');
+        if (userPaused) stop();
+        else {
+          advance();
+          start();
+        }
+      });
     }
 
     start();

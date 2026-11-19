@@ -93,7 +93,7 @@ export const practiceAreas: PracticeArea[] = [
       'Medical Board of California',
       'Board of Registered Nursing',
       'Dental Board of California',
-      'Bureau of Real Estate',
+      'Department of Real Estate',
       "Contractors State License Board",
       'State Bar & Teacher Credentialing',
     ],
