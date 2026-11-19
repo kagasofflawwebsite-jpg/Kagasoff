@@ -65,12 +65,21 @@ password manager. The developer gets added as a collaborator where needed.
 - [ ] In Resend, **add and verify the `kagasofflaw.com` domain**. Resend lists
       the DNS records to add; with the domain on Cloudflare this takes a few
       minutes.
-- [ ] Create an API key, then set the three secrets on the Worker (see
-      **Contact form → Required secrets**): `RESEND_API_KEY`, `INTAKE_TO` (the
-      inbox that should receive consultation requests) and `INTAKE_FROM` (an
-      address on the verified domain).
+- [ ] Create an API key with **Sending access** only (not Full access), limited
+      to the `kagasofflaw.com` domain. If it ever leaks, it can only send mail
+      from that domain, not read or change the account.
+- [ ] Set the three secrets on the Worker (see **Contact form → Required
+      secrets**): `RESEND_API_KEY`, `INTAKE_TO` (the inbox that should receive
+      consultation requests) and `INTAKE_FROM` (an address on the verified
+      domain).
+- [ ] **Rate limit the form.** In Cloudflare, go to **Security → WAF →
+      Rate limiting rules → Create rule**. Use: URI path equals `/api/intake`
+      and request method `POST`; 5 requests per 10 seconds per IP; action
+      Block for 10 minutes. The free plan includes one rule. This stops anyone
+      from flooding the inbox or running up the Resend quota.
 - [ ] **Test it on the live site:** send a request through the form and confirm
-      it arrives in the `INTAKE_TO` inbox.
+      it arrives in the `INTAKE_TO` inbox, and that hitting **Reply** in the email
+      goes to the address typed in the form.
 
 ### 4. Blog editor (Keystatic Cloud)
 
@@ -98,7 +107,32 @@ password manager. The developer gets added as a collaborator where needed.
       portrait and bio.
 - [ ] **Attorney review.** The attorney reads every page and the sample blog
       post and signs off on the copy, including the attorney-advertising and
-      "not legal advice" disclaimers, before launch.
+      "not legal advice" disclaimers, before launch. A pre-launch compliance
+      pass (Cal. Rules of Prof. Conduct 7.1–7.5, Bus. & Prof. Code 6157–6158)
+      left these for the attorney to decide. They were **not** changed:
+  - [ ] **Years of experience.** The site says "20+ years" (home stats and
+        credentials, and the "20+ years of results" process card) and "over two
+        decades" / "two decades in private defense" (bio and
+        `src/data/practiceAreas.ts`). The bio lists a 2007 J.D., which is about
+        19 years. Either confirm what the 20+ counts (law-clerk years, for
+        example) or change it to "nearly 20 years".
+  - [ ] **"Attorneys."** The home headline and the blog description use the
+        plural, but the site shows one attorney. Fine if the firm has or works
+        with other lawyers; otherwise use "Attorney".
+  - [ ] **Testimonials about outcomes.** Mary H. ("settlement… more than we ever
+        thought") and Robbie G. ("the outcome was brilliant… gets results")
+        describe results. They now carry the required disclaimer beside them.
+        Decide whether to keep them. Robbie G.'s review also calls the firm
+        "Kagasoff and Associates".
+  - [ ] **Past result:** "Ashley has obtained dismissals of domestic violence
+        restraining orders" (Restraining Orders, `practiceAreas.ts`).
+  - [ ] **"Boards we appear before."** Under Professional License Defense,
+        confirm she has appeared before each board listed.
+  - [ ] **Workers' compensation** appears in the Personal Injury summary but not
+        in its list of cases. Confirm the firm handles it, or remove it.
+  - [ ] **Privacy policy** (`/privacy`, `src/pages/privacy.astro`). Confirm it
+        matches how the firm actually handles form emails (retention, who reads
+        them), and update the effective date when approved.
 
 ### 6. Final checks
 
@@ -117,7 +151,7 @@ password manager. The developer gets added as a collaborator where needed.
 ```
 src/
   layouts/
-    BaseLayout.astro      # <head>, fonts, Header + Footer wrapper
+    BaseLayout.astro      # <head>, self-hosted fonts, skip link, Header + Footer wrapper
   components/
     Header.astro          # full-width top nav
     Footer.astro          # full-width footer (practice + firm columns)
@@ -131,6 +165,7 @@ src/
     contact.astro         # consultation form (client-side validation)
     practice/[slug].astro # ONE template → all 7 practice pages
     blog/                 # blog list + post pages (content from Keystatic)
+    privacy.astro         # privacy policy (CalOPPA); update with any new data collection
   content/
     posts/                # blog posts (.mdoc), written at /keystatic
   content.config.ts       # blog posts collection schema (matches keystatic.config.ts)
@@ -169,7 +204,36 @@ only appears once the server has accepted the message — a failed send shows an
 error and tells the visitor to call instead.
 
 The route also drops anything that fills the off-screen `company` honeypot,
-answering `200` so a bot gets no signal that it was rejected.
+answering `200` so a bot gets no signal that it was rejected. It also refuses:
+
+- posts from other sites (`403` when `Origin` isn't this site)
+- anything that isn't JSON (`415`)
+- bodies over 20 KB (`413`)
+
+A mistyped email address doesn't block delivery. The request is still sent,
+just without a reply-to, and the address is marked in the email as looking
+invalid. Abuse protection beyond that is the Cloudflare rate-limiting rule in
+the launch checklist.
+
+## Security headers
+
+`public/_headers` sets HSTS, a Content-Security-Policy, `X-Frame-Options`,
+`nosniff`, `Referrer-Policy` and `Permissions-Policy` on every static page. The
+CSP only allows this site's own scripts, styles and fonts, plus the Google Map
+iframe. **If you add a third-party script, embed or font, add its origin to the
+CSP there**, or the browser will block it. Fonts are self-hosted from
+`@fontsource` packages (imported in `BaseLayout.astro`), so pages make no
+requests to Google Fonts.
+
+**Follow-up after launch:** `npm audit` reports advisories that only go away
+with Astro 7 and `@astrojs/cloudflare` v14, which are major upgrades. None of
+them affects this site as built:
+
+- The critical Astro one is in `define:vars`, which the site doesn't use.
+- Most of the rest are build-time tools: sharp, svgo, postcss and miniflare.
+
+Plan the upgrade as its own change, and update `main` in `wrangler.jsonc` as
+the note there describes.
 
 ### Required secrets
 
