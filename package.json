@@ -15,6 +15,8 @@
     "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/markdoc": "^0.15.11",
     "@astrojs/react": "^4.4.2",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/libre-franklin": "^5.3.0",
     "@keystatic/astro": "^5.2.0",
     "@keystatic/core": "^0.6.9",
     "@types/react": "^19.3.0",

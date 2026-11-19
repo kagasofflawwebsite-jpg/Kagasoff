@@ -1,4 +1,19 @@
 ---
+// Fonts are served from this site rather than Google Fonts, so a visit sends
+// nothing to Google. Only the weights the CSS actually uses are imported; each
+// file covers every script via unicode-range, so browsers fetch only the
+// subsets a page needs.
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/700.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/libre-franklin/300.css';
+import '@fontsource/libre-franklin/400.css';
+import '@fontsource/libre-franklin/500.css';
+import '@fontsource/libre-franklin/600.css';
+import '@fontsource/libre-franklin/700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -21,12 +36,6 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Libre+Franklin:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <!-- Flag JS support before first paint so reveal elements start hidden
          only when we can actually animate them back in. -->
     <script is:inline>
@@ -39,8 +48,9 @@ const {
        below it. <main> stays a plain block, so the sections inside lay out
        exactly as before. -->
   <body class="flex min-h-svh flex-col bg-paper font-sans text-ink antialiased">
+    <a href="#main" class="skip-link">Skip to main content</a>
     <Header />
-    <main class="flex-1">
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>
     <Footer />
