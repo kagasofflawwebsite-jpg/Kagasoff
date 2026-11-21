@@ -1,0 +1,25 @@
+# Security headers for every static page and file. Cloudflare Workers static
+# assets read this file; it is copied to dist/ at build time.
+#
+# These do NOT apply to responses from the Worker itself (/api/intake, and the
+# /keystatic editor). /api/intake sets its own headers in src/pages/api/intake.ts;
+# /keystatic is left alone because its editor loads code and data from
+# keystatic.cloud and GitHub.
+#
+# CSP notes:
+# - Everything is served from this site, including the fonts (self-hosted).
+# - 'unsafe-inline' is needed for Astro's small inline scripts and styles.
+# - frame-src allows only the Google Map embed in the contact section.
+# - connect-src 'self' covers the form's POST to /api/intake.
+# If you add a third-party script, embed or font later, add its origin here or
+# the browser will block it.
+#
+# HSTS leaves out includeSubDomains on purpose: subdomains used only for email
+# (Resend's sending records, for example) shouldn't be tied to HTTPS rules.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests

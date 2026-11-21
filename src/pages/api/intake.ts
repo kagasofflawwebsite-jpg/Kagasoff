@@ -27,10 +27,25 @@ const escapeHtml = (value: string): string =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!,
   );
 
+/** Removes line breaks and other control characters, for values that end up
+ *  in a single-line field such as the email subject. */
+const oneLine = (value: string): string => value.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
+
+/** Deliberately loose: it only has to catch obvious typos, so that a bad
+ *  address never becomes the reply-to (Resend rejects the whole send if it does). */
+const looksLikeEmail = (value: string): boolean => /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[^\s@<>()",;]+$/.test(value);
+
+/** A real submission is well under 10 KB; anything far beyond that isn't the form. */
+const MAX_BODY_BYTES = 20_000;
+
 const json = (body: unknown, status: number): Response =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8' },
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+    },
   });
 
 /** The form only ever POSTs. Anything else is a 405 rather than a 404, so the
@@ -49,9 +64,32 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ ok: false, error: 'server' }, 500);
   }
 
+  // Only this site's own pages may post here, so nobody can use the endpoint
+  // to send mail from somewhere else. Browsers always send Origin on a POST
+  // fetch; a request with none at all (some privacy tools strip it) is let
+  // through, and the honeypot and rate limit deal with it.
+  const origin = request.headers.get('origin');
+  if (origin && origin !== new URL(request.url).origin) {
+    return json({ ok: false, error: 'forbidden' }, 403);
+  }
+
+  if (!(request.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json')) {
+    return json({ ok: false, error: 'badrequest' }, 415);
+  }
+
+  // Check the declared size first, then the real size, since content-length
+  // can be missing or wrong.
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) {
+    return json({ ok: false, error: 'toolarge' }, 413);
+  }
+
   let payload: Record<string, unknown>;
   try {
-    payload = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) return json({ ok: false, error: 'toolarge' }, 413);
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('not an object');
+    payload = parsed as Record<string, unknown>;
   } catch {
     return json({ ok: false, error: 'badrequest' }, 400);
   }
@@ -60,19 +98,24 @@ export const POST: APIRoute = async ({ request, locals }) => {
   // Answer 200 so the bot has no signal that it was dropped.
   if (text(payload.company, 200)) return json({ ok: true }, 200);
 
-  const name = text(payload.name, 120);
-  const phone = text(payload.phone, 40);
-  const email = text(payload.email, 200);
-  const area = text(payload.area, 80);
+  const name = oneLine(text(payload.name, 120));
+  const phone = oneLine(text(payload.phone, 40));
+  const email = oneLine(text(payload.email, 200));
+  const area = oneLine(text(payload.area, 80));
   const message = text(payload.message, 5000);
 
   // Mirrors the form's own required fields.
   if (!name || !phone || !message) return json({ ok: false, error: 'missing' }, 400);
 
+  // A mistyped email shouldn't lose the request: send it anyway, show the
+  // address as typed so staff can see it, and just leave out reply-to.
+  const replyTo = email && looksLikeEmail(email) ? email : '';
+  const emailShown = !email ? '—' : replyTo ? email : `${email} (doesn’t look like a valid address)`;
+
   const rows: [string, string][] = [
     ['Name', name],
     ['Phone', phone],
-    ['Email', email || '—'],
+    ['Email', emailShown],
     ['Matter type', area || '—'],
   ];
 
@@ -117,8 +160,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
         html,
         text: plain,
         // Hitting reply in the mail client goes straight back to the client,
-        // when they left an address.
-        ...(email ? { reply_to: email } : {}),
+        // when they left a valid address.
+        ...(replyTo ? { reply_to: replyTo } : {}),
       }),
     });
   } catch (err) {

@@ -32,17 +32,17 @@ const labelCls = 'mb-2 block text-xs uppercase tracking-[0.08em] text-ink';
 
     <div class="mb-5">
       <label class={labelCls} for={`${uid}-name`}>Name <span class="text-brass">*</span></label>
-      <input class="fld" id={`${uid}-name`} name="name" type="text" placeholder="Your full name" />
+      <input class="fld" id={`${uid}-name`} name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby={`${uid}-error`} placeholder="Your full name" />
     </div>
 
     <div class="mb-5">
       <label class={labelCls} for={`${uid}-phone`}>Phone <span class="text-brass">*</span></label>
-      <input class="fld" id={`${uid}-phone`} name="phone" type="tel" placeholder="(657) 000-0000" />
+      <input class="fld" id={`${uid}-phone`} name="phone" type="tel" autocomplete="tel" required aria-required="true" aria-describedby={`${uid}-error`} placeholder="(657) 000-0000" />
     </div>
 
     <div class="mb-5">
       <label class={labelCls} for={`${uid}-email`}>Email</label>
-      <input class="fld" id={`${uid}-email`} name="email" type="email" placeholder="you@email.com" />
+      <input class="fld" id={`${uid}-email`} name="email" type="email" autocomplete="email" placeholder="you@email.com" />
     </div>
 
     <div class="mb-5">
@@ -54,7 +54,7 @@ const labelCls = 'mb-2 block text-xs uppercase tracking-[0.08em] text-ink';
 
     <div class="mb-6">
       <label class={labelCls} for={`${uid}-message`}>How can we help? <span class="text-brass">*</span></label>
-      <textarea class="fld" id={`${uid}-message`} name="message" placeholder="Briefly describe your situation. Do not include confidential details you wouldn't want sent by email."></textarea>
+      <textarea class="fld" id={`${uid}-message`} name="message" required aria-required="true" aria-describedby={`${uid}-error`} placeholder="Briefly describe your situation. Do not include confidential details you wouldn't want sent by email."></textarea>
     </div>
 
     {/* Honeypot. Positioned off-screen and hidden from assistive tech, so only
@@ -64,19 +64,20 @@ const labelCls = 'mb-2 block text-xs uppercase tracking-[0.08em] text-ink';
       <input id={`${uid}-company`} name="company" type="text" tabindex="-1" autocomplete="off" />
     </div>
 
-    <div class="form-error mb-5 hidden rounded-md border border-error-line bg-error-bg px-4 py-3 text-[13.5px] text-error" role="alert">
+    <div id={`${uid}-error`} class="form-error mb-5 hidden rounded-md border border-error-line bg-error-bg px-4 py-3 text-[13.5px] text-error" role="alert">
       Please enter your name, a phone number, and a short message.
     </div>
 
     <button type="submit" class="btn-brass lift w-full rounded-[8px] bg-brass py-4 text-sm font-semibold tracking-[0.04em]">Submit request</button>
-    <p class="mt-5 max-w-[48ch] text-[12px] font-light leading-[1.6] text-ink/60">
+    <p class="mt-5 max-w-[48ch] text-[12px] font-light leading-[1.6] text-ink">
       Submitting this form does not create an attorney–client relationship. Information sent
-      through this form is not confidential until an engagement is established.
+      through this form is not confidential until an engagement is established. See our
+      <a href="/privacy" class="underline underline-offset-2">privacy policy</a>.
     </p>
   </form>
 
   <!-- Confirmation (hidden until submit) -->
-  <div class="confirm-panel hidden rounded-[14px] bg-navy px-6 py-9 text-paper md:px-11 md:py-12">
+  <div class="confirm-panel hidden rounded-[14px] bg-navy px-6 py-9 text-paper md:px-11 md:py-12 outline-none" tabindex="-1">
     <div class="mb-3.5 font-serif text-[26px] md:text-[34px]">Thank you, <span class="confirm-name">there</span>.</div>
     <p class="mb-2 text-[16px] font-light leading-[1.7] text-mist">
       Your message has been received. An attorney will be in touch shortly — typically within
@@ -101,7 +102,7 @@ const labelCls = 'mb-2 block text-xs uppercase tracking-[0.08em] text-ink';
     const form = root.querySelector('.consult-form') as HTMLFormElement | null;
     if (!form) return;
     const errorBox = root.querySelector('.form-error') as HTMLElement | null;
-    const confirmPanel = root.querySelector('.confirm-panel');
+    const confirmPanel = root.querySelector('.confirm-panel') as HTMLElement | null;
     const nameOut = root.querySelector('.confirm-name');
     const resetBtn = root.querySelector('.reset-form');
     const submitBtn = form.querySelector('button[type=submit]') as HTMLButtonElement | null;
@@ -119,8 +120,19 @@ const labelCls = 'mb-2 block text-xs uppercase tracking-[0.08em] text-ink';
       const field = (k: string) => (data.get(k) || '').toString().trim();
       const name = field('name');
 
-      if (!name || !field('phone') || !field('message')) {
+      // Mark each empty required field so screen readers announce it as
+      // invalid, and move focus to the first one.
+      const missing: HTMLElement[] = [];
+      for (const key of ['name', 'phone', 'message']) {
+        const el = form.elements.namedItem(key) as HTMLElement | null;
+        if (!el) continue;
+        const empty = !field(key);
+        el.setAttribute('aria-invalid', String(empty));
+        if (empty) missing.push(el);
+      }
+      if (missing.length) {
         showError('Please enter your name, a phone number, and a short message.');
+        missing[0].focus();
         return;
       }
 
@@ -148,6 +160,9 @@ const labelCls = 'mb-2 block text-xs uppercase tracking-[0.08em] text-ink';
         if (nameOut) nameOut.textContent = name.split(/\s+/)[0];
         form.style.display = 'none';
         confirmPanel?.classList.remove('hidden');
+        // The form just vanished from under the visitor's focus; moving focus
+        // to the thank-you makes screen readers read it out.
+        confirmPanel?.focus();
       } catch {
         showError('Sorry — that didn’t send. Please try again, or call (657) 218-4947.');
       } finally {
@@ -158,10 +173,18 @@ const labelCls = 'mb-2 block text-xs uppercase tracking-[0.08em] text-ink';
       }
     });
 
+    // Clear a field's invalid mark as soon as the visitor fills it in.
+    form.addEventListener('input', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.getAttribute('aria-invalid') === 'true' && el.value.trim()) el.setAttribute('aria-invalid', 'false');
+    });
+
     resetBtn?.addEventListener('click', () => {
       form.reset();
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
       confirmPanel?.classList.add('hidden');
       form.style.display = '';
+      (form.elements.namedItem('name') as HTMLElement | null)?.focus();
     });
   });
 </script>

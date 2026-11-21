@@ -1,0 +1,132 @@
+---
+/** Privacy policy — prerendered. The site collects personal information
+    through the consultation form, so California's Online Privacy Protection
+    Act (Bus. & Prof. Code §22575) requires a posted policy. It covers what
+    CalOPPA asks for: what's collected, who it's shared with, how to review or
+    change it, Do Not Track, other parties' tracking, how changes are announced,
+    and an effective date.
+
+    If the site gains analytics, cookies, a new form field or a new service
+    provider, update this page and its effective date in the same change.
+    ATTORNEY REVIEW: the firm signs off on this text before launch (README §5). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = true;
+
+const effective = 'November 19, 2026';
+---
+
+<BaseLayout
+  title="Privacy Policy — Kagasoff Law Firm"
+  description="How Kagasoff Law Firm, A.P.C. handles information you share through this website."
+>
+  <section class="starfield overflow-hidden text-paper">
+    <div class="shell pb-12 pt-14 md:pb-[70px] md:pt-16">
+      <p class="mb-5 text-[clamp(12px,0.72vw,14px)] uppercase tracking-[0.32em] text-brasslight" data-reveal>Privacy</p>
+      <h1 class="mb-[18px] font-serif text-[clamp(34px,5.1vw,66px)] font-medium leading-[1.06]" data-reveal style="--reveal-delay:80ms">
+        Privacy <span class="text-gold">policy.</span>
+      </h1>
+      <div class="mb-7 h-0.5 w-[54px] bg-brass" data-reveal style="--reveal-delay:130ms"></div>
+      <p class="max-w-[62ch] text-[clamp(16px,1.05vw,20px)] font-light leading-[1.7] text-mist" data-reveal style="--reveal-delay:170ms">
+        What this website collects, why, and who sees it. Effective {effective}.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-cream">
+    <div class="shell py-12 md:py-[84px]">
+      <article class="popout mx-auto max-w-[860px] p-6 sm:p-9 md:p-12">
+        <div class="prose-blog">
+          <p>
+            This policy covers <strong>kagasofflaw.com</strong>, run by Kagasoff Law Firm, A.P.C. ("the firm",
+            "we"). It explains what happens to information you give us through the site. It doesn't cover what
+            you tell us by phone, in person, or after you hire us. That is governed by our duties as attorneys and
+            by any engagement agreement.
+          </p>
+
+          <h2>What we collect</h2>
+          <p>
+            <strong>When you send the consultation form:</strong> your name, phone number, email address (if you
+            give one), the type of matter you pick, and the message you write. Nothing is collected unless you
+            submit the form.
+          </p>
+          <p>
+            <strong>When you visit any page:</strong> like every website, our hosting provider receives standard
+            technical information: your IP address, browser type, the page requested, and the time. It uses that
+            to deliver the site and protect it from abuse. We don't use it to identify you.
+          </p>
+          <p>
+            We don't use analytics or advertising tools, and the site sets no cookies of its own.
+          </p>
+
+          <h2>How we use it</h2>
+          <p>
+            We use what you send through the form only to respond to your request, to check for conflicts of
+            interest, and, if you hire us, to begin representing you. We don't sell or rent your
+            information, and we don't share it for advertising.
+          </p>
+
+          <h2>Who handles it for us</h2>
+          <p>We rely on a few service providers, each of which handles your information only to provide its service:</p>
+          <ul>
+            <li><strong>Cloudflare</strong> hosts this website and processes every request to it.</li>
+            <li><strong>Resend</strong> delivers the consultation form to the firm by email.</li>
+            <li>
+              <strong>Google</strong> provides the map on our contact section. The map is loaded from Google, so
+              Google receives your IP address when it loads and may set its own cookies under
+              <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's privacy policy</a>.
+            </li>
+          </ul>
+          <p>
+            We may also disclose information when the law requires it, for example in response to a valid
+            subpoena or court order.
+          </p>
+
+          <h2>Confidentiality</h2>
+          <p>
+            Sending the form doesn't make you a client or create an attorney&ndash;client relationship. Email
+            isn't a fully secure way to send sensitive information, so please give only a brief description of
+            your situation in the form. Share the details when you speak with the attorney.
+          </p>
+
+          <h2>How long we keep it</h2>
+          <p>
+            Form messages are kept in the firm's email for as long as needed to respond to you and to meet our
+            professional record-keeping and conflict-checking obligations. If you become a client, your
+            information is kept as part of your client file.
+          </p>
+
+          <h2>Your choices</h2>
+          <p>
+            You can ask to see, correct, or delete the information you sent us through this site by calling
+            <a href="tel:6572184947">(657) 218-4947</a> or writing to the address below. We'll do so unless we are
+            required to keep it, for example to meet a legal or ethical obligation.
+          </p>
+
+          <h2>Do Not Track</h2>
+          <p>
+            This site doesn't track you across other websites, so it treats all visitors the same whether or not
+            your browser sends a Do Not Track signal. The embedded Google map is controlled by Google.
+          </p>
+
+          <h2>Children</h2>
+          <p>This site isn't directed to children under 13, and we don't knowingly collect their information.</p>
+
+          <h2>Changes to this policy</h2>
+          <p>
+            If we change this policy, we'll post the new version on this page and update the effective date at
+            the top.
+          </p>
+
+          <h2>Contact</h2>
+          <p>
+            Kagasoff Law Firm, A.P.C.<br />
+            14541 Brookhurst St, Suite D4<br />
+            Westminster, CA 92683<br />
+            <a href="tel:6572184947">(657) 218-4947</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

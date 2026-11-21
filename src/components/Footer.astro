@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
           <span class="h-[26px] w-0.5 shrink-0 bg-brass"></span>
           <span class="font-serif text-[21px] leading-[1.3] text-paper">Kagasoff Law Firm, A.P.C.</span>
         </div>
-        <div class="mt-3 text-[12.5px] leading-[1.85] text-slate/70">
+        <div class="mt-3 text-[12.5px] leading-[1.85] text-slate">
           14541 Brookhurst St, Suite D4<br />
           Westminster, CA 92683
         </div>
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
         <div class="flex flex-col gap-2.5">
           {
             practiceAreas.map((p) => (
-              <a href={`/services#${p.slug}`} class="text-[12.5px] text-slate/70 transition-colors hover:text-paper">
+              <a href={`/services#${p.slug}`} class="text-[12.5px] text-slate transition-colors hover:text-paper">
                 {p.name}
               </a>
             ))
@@ -45,17 +45,20 @@ const year = new Date().getFullYear();
       <div>
         <div class="mb-4 text-[10.5px] uppercase tracking-[0.22em] text-brass/80">Firm</div>
         <div class="flex flex-col gap-2.5">
-          <a href="/#about" class="text-[12.5px] text-slate/70 transition-colors hover:text-paper">About</a>
-          <a href="/#contact" class="text-[12.5px] text-slate/70 transition-colors hover:text-paper">Contact</a>
-          <a href="/blog" class="text-[12.5px] text-slate/70 transition-colors hover:text-paper">Blog</a>
-          <a href="/services" class="text-[12.5px] text-slate/70 transition-colors hover:text-paper">Services</a>
+          <a href="/#about" class="text-[12.5px] text-slate transition-colors hover:text-paper">About</a>
+          <a href="/#contact" class="text-[12.5px] text-slate transition-colors hover:text-paper">Contact</a>
+          <a href="/blog" class="text-[12.5px] text-slate transition-colors hover:text-paper">Blog</a>
+          <a href="/services" class="text-[12.5px] text-slate transition-colors hover:text-paper">Services</a>
         </div>
       </div>
     </div>
 
     <!-- Disclaimer -->
-    <div class="mt-10 flex flex-col gap-2 border-t border-paper/10 pt-5 text-[11px] text-slate/50 sm:flex-row sm:flex-wrap sm:justify-between md:mt-12">
-      <span>© {year} Kagasoff Law Firm, A.P.C. All rights reserved.</span>
+    <div class="mt-10 flex flex-col gap-2 border-t border-paper/10 pt-5 text-[12px] text-slate sm:flex-row sm:flex-wrap sm:justify-between md:mt-12">
+      <span>
+        © {year} Kagasoff Law Firm, A.P.C. All rights reserved.
+        <a href="/privacy" class="ml-3 underline underline-offset-2 transition-colors hover:text-paper">Privacy policy</a>
+      </span>
       <span>Attorney advertising. Prior results do not guarantee a similar outcome.</span>
     </div>
   </div>
