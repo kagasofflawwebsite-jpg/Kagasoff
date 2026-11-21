@@ -12,18 +12,14 @@
  * interaction, and the only thing a click changes is the disclosure the
  * button names in aria-controls.
  *
- * The four drawings are inline SVG on one shared stage cropped tight to
- * the artwork (viewBox 48 26 374 248), so they fill their mat and scale
- * to whatever column they land in on their own — no fitter script, no
- * fixed-pixel stage, no container query. They also share one stroke
- * vocabulary (see the .pc-art block in the stylesheet): navy 2.4 for
- * contours, navy 1.5 at low opacity for interior detail, brass for the
- * one accent each drawing is allowed, and flat cream/gold washes for
- * depth. No text and no UI chrome inside any of them.
+ * The four drawings live in ProcessArtV2.astro: inline SVG on one shared
+ * stage (viewBox 48 26 374 248), sized by the card column, with their own
+ * scoped styles. No text and no UI chrome inside any of them.
  *
  * All four are aria-hidden decorative artwork.
  */
 import { process } from '../data/practiceAreas';
+import ProcessArtV2 from './ProcessArtV2.astro';
 
 /** Caption line closing each disclosure. Authored here rather than in
     practiceAreas because it belongs to this composition, not to the data. */
@@ -60,46 +56,7 @@ const steps = ['Step 01', 'Step 02', 'Step 03', 'Step 04'];
 
     <ol class="process-list grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <li class="popout process-card p-5 md:p-6" data-reveal>
-          <div class="pc-visual" aria-hidden="true">
-            {/* Step 01 — the question, on paper.
-                Two sheets, the front one corner-folded, standing on the
-                left half of the band (x 78-272); a brass question mark
-                drawn as one calligraphic stroke over the upper half of the
-                front sheet, ruled hairlines under it; a pen laid in from
-                the lower right on the same 45 degrees, its nib pointing
-                back at the sheet. Brass twice: the mark, and the nib.
-
-                Composed directly into the shared 60-410 band — the sheet
-                enlarged and the pen carried out to the right edge — so it
-                fills the frame like the other three. */}
-            <svg class="pc-art" viewBox="48 26 374 248" role="presentation" focusable="false">
-              {/* the sheet behind */}
-              <rect class="ln-t sheet" x="96" y="34" width="168" height="212" rx="5" />
-              {/* the front sheet, corner turned */}
-              <path class="ln sheet" d="M78 56 H238 L272 90 V266 H78 Z" />
-              <path class="wash-n" d="M238 56 L272 90 L238 90 Z" />
-              <path class="ln" d="M238 56 V90 H272" />
-              {/* The question: a hook around a circle of r36 centred on
-                  (172,132), released at 55 degrees — far enough back that
-                  the tail leaves on the tangent and falls to the dot in
-                  one continuous curve, rather than having to reverse out
-                  of a stroke that is already curling back under itself.
-                  One path, one width: the earlier pair put a width step
-                  (6 into 4) and a 7-degree tangent break at the same
-                  point, and the two together read as a notch. */}
-              <path class="br qm" d="M140.8 150 A36 36 0 1 1 192.5 161.2 C177.1 172 173.2 185.2 173.2 204" />
-              <circle class="dot" cx="173.2" cy="228" r="6.5" />
-              {/* ruled lines under it */}
-              <path class="ln-t" d="M104 242 H246 M104 256 H188" />
-              {/* The pen, laid in on the sheet's own 45 degrees. Barrel
-                  and nib meet on a shared edge, so the line between them
-                  reads as the collar rather than as two stuck-together
-                  shapes; the nib is the brass. */}
-              <path class="ln sheet" d="M330 234 L397 167 L407 177 L340 244 Z" />
-              <path class="br wash" d="M330 234 L314 260 L340 244 Z" />
-              <path class="br-t" d="M316 258 L331 241" />
-            </svg>
-          </div>
+          <ProcessArtV2 step={1} />
           <p class="pc-step">{steps[0]}</p>
           <h3 class="pc-title" set:html={process[0].title} />
           <p class="pc-body" set:html={process[0].body} />
@@ -118,54 +75,7 @@ const steps = ['Step 01', 'Step 02', 'Step 03', 'Step 04'];
         </li>
 
         <li class="popout process-card p-5 md:p-6" data-reveal style="--reveal-delay:100ms">
-          <div class="pc-visual" aria-hidden="true">
-            {/* Step 02 — what the preparation is made of.
-                A legal pad stands upright behind (x 150-320, tipped 4
-                degrees, a brass clip over its head), and three closed
-                books lie flat in front of it, widest at the bottom
-                (x 70-400, y 150-254). Each book carries the same three
-                marks: a brass spine rule, a page-edge hairline, and the
-                page block as a wash. A brass-outlined bookmark falls from
-                the seam between the top two. */}
-            <svg class="pc-art" viewBox="48 26 374 248" role="presentation" focusable="false">
-              {/* The pad, standing behind. A plain sheet with a brass clip
-                  over its head, not a bar with dots along the top — a filled
-                  band across the top of a rectangle reads as a title bar,
-                  which is the one thing these drawings must not look like.
-                  The clip is a single continuous wire: up the front, over
-                  the head, down the back, round the foot and back up. */}
-              <g transform="rotate(-4 235 100)">
-                <rect class="ln sheet" x="150" y="36" width="170" height="128" rx="4" />
-                <path class="ln-t" d="M166 92 H304 M166 112 H304 M166 132 H304 M166 152 H250" />
-                <path class="br" d="M178 84 V50 A9 9 0 0 1 196 50 V78 A6 6 0 0 1 184 78 V56" />
-              </g>
-              {/* The three books. Each carries the same three marks and
-                  nothing else: the cover line, the page block as a wash
-                  under it, and a brass rule on the spine. Two things came
-                  out at shipped size. The spine hinge was a short vertical
-                  that reached neither cover edge, so at 256px it read as a
-                  floating tick rather than a hinge — dropped, and the brass
-                  spine rule carries that end of the book on its own. And the
-                  washes ran to the covers' straight edges, which the rx=4
-                  corners then cut across; they are inset off the corner
-                  radius instead. */}
-              <rect class="ln sheet" x="102" y="150" width="266" height="34" rx="4" />
-              <path class="wash-n" d="M120 160 H364 V180 H120 Z" />
-              <path class="ln-t" d="M118 159 H364" />
-              <path class="br-t" d="M110 158 V176" />
-              <rect class="ln sheet" x="86" y="184" width="298" height="34" rx="4" />
-              <path class="wash-n" d="M104 194 H380 V214 H104 Z" />
-              <path class="ln-t" d="M102 193 H380" />
-              <path class="br-t" d="M94 192 V210" />
-              <rect class="ln sheet" x="70" y="218" width="330" height="36" rx="4" />
-              <path class="wash-n" d="M88 229 H396 V250 H88 Z" />
-              <path class="ln-t" d="M86 228 H396" />
-              <path class="br-t" d="M78 226 V246" />
-              {/* the bookmark, out of the top seam */}
-              <path class="br sheet" d="M310 184 V213 L318 206 L326 213 V184" />
-              <path class="br-t" d="M318 190 V200" />
-            </svg>
-          </div>
+          <ProcessArtV2 step={2} />
           <p class="pc-step">{steps[1]}</p>
           <h3 class="pc-title" set:html={process[1].title} />
           <p class="pc-body" set:html={process[1].body} />
@@ -184,57 +94,7 @@ const steps = ['Step 01', 'Step 02', 'Step 03', 'Step 04'];
         </li>
 
         <li class="popout process-card p-5 md:p-6" data-reveal style="--reveal-delay:200ms">
-          <div class="pc-visual" aria-hidden="true">
-            {/* Step 03 — the two sides, talking.
-                Two faceless head-and-shoulders figures, mirrored about the
-                centre (x 56-144 and 326-414), sitting behind a table drawn
-                as one long rule at y 252. Between them two speech bubbles
-                overlap on the diagonal: the upper-left one navy, tailed at
-                the left figure; the lower-right one brass, tailed at the
-                right figure and drawn second so it sits in front. */}
-            <svg class="pc-art" viewBox="48 26 374 248" role="presentation" focusable="false">
-              {/* The two figures, each ONE continuous silhouette rather
-                  than a circle sitting above a dome.
-
-                  The circle-over-dome is the account-avatar convention, and
-                  it survives being drawn in navy line art: at the 256px this
-                  card actually ships at, the 6-unit gap between a head's
-                  bottom and its shoulders was still legible as that icon,
-                  and the collar meant to break it was a 1.5px hairline at
-                  45% — about 0.8px on screen, i.e. not there. So the head,
-                  neck and shoulders are one closed path with no seam to
-                  read, the skull is off-round (a brow, a jaw and a chin on
-                  the side facing the other figure, which also gives each
-                  figure a direction to face), and the collar is promoted to
-                  a full-weight contour.
-
-                  Drawn once, in defs, and mirrored about the centre line for
-                  the second figure — so the two are exactly each other, and
-                  the pair is symmetric by construction. */}
-              <defs>
-                <path id="pc-bust" d="M60 252 C60 214 74 196 94 190 C96 187 96 183 96 179 C84 173 78 159 80 147 C83 129 96 121 110 122 C126 123 136 137 135 153 C134 165 128 174 120 178 C120 183 120 186 121 189 C142 195 156 213 156 252 Z" />
-                <path id="pc-collar" d="M95 191 L108 203 L122 191" />
-              </defs>
-              <use href="#pc-bust" class="ln wash-n" />
-              <use href="#pc-collar" class="ln" />
-              <g transform="translate(470 0) scale(-1 1)">
-                <use href="#pc-bust" class="ln wash-n" />
-                <use href="#pc-collar" class="ln" />
-              </g>
-              {/* the table they sit behind */}
-              <rect class="ln wash-n" x="60" y="252" width="350" height="10" rx="3" />
-              {/* What is said. Each bubble is ONE path with its tail cut
-                  into the bottom edge — a separate filled triangle laid over
-                  a rounded rect leaves the rect's own border running across
-                  the tail's mouth, and the tail reads as stuck on. Navy is
-                  drawn first so the brass one overlaps in front. Both sit
-                  clear of the heads now that the busts are taller. */}
-              <path class="ln sheet" d="M164 44 H286 A16 16 0 0 1 302 60 V94 A16 16 0 0 1 286 110 H188 L150 130 L166 110 H164 A16 16 0 0 1 148 94 V60 A16 16 0 0 1 164 44 Z" />
-              <path class="ln-t" d="M168 68 H282 M168 86 H250" />
-              <path class="br sheet" d="M210 94 H314 A16 16 0 0 1 330 110 V144 A16 16 0 0 1 314 160 H304 L316 180 L286 160 H210 A16 16 0 0 1 194 144 V110 A16 16 0 0 1 210 94 Z" />
-              <path class="br-t" d="M214 118 H310 M214 136 H286" />
-            </svg>
-          </div>
+          <ProcessArtV2 step={3} />
           <p class="pc-step">{steps[2]}</p>
           <h3 class="pc-title" set:html={process[2].title} />
           <p class="pc-body" set:html={process[2].body} />
@@ -253,56 +113,7 @@ const steps = ['Step 01', 'Step 02', 'Step 03', 'Step 04'];
         </li>
 
         <li class="popout process-card p-5 md:p-6" data-reveal style="--reveal-delay:300ms">
-          <div class="pc-visual" aria-hidden="true">
-            {/* Step 04 — the courthouse, drawn back to front.
-                Pediment (apex y 34) over an entablature, a wash for the
-                wall behind, an arched doorway, then four columns with
-                slab capitals and bases, then the stylobate and three
-                steps widening to x 60-410. Brass is spent in three
-                places only: the tympanum outline, the oculus ring and
-                the moulding along the stylobate. */}
-            <svg class="pc-art" viewBox="48 26 374 248" role="presentation" focusable="false">
-              <!-- Step 04 — the courthouse, drawn back to front. Tetrastyle: the four
-              columns sit 18 inside each end of the entablature (86–384), so the
-              cornice overhangs the colonnade a little; pitch 76 centre to centre,
-              door centred in the middle bay. -->
-              <!-- pediment: closed raking cornice, tympanum wash, brass roundel -->
-              <path class="ln" d="M78 104 L235 34 L392 104 Z" />
-              <path class="br-t wash" d="M98 100 L235 44 L372 100 Z" />
-              <circle class="ln sheet" cx="235" cy="76" r="13" />
-              <circle class="br-t" cx="235" cy="76" r="6.5" />
-              <!-- entablature (sheet hides the cornice bed behind it) -->
-              <rect class="ln sheet" x="86" y="104" width="298" height="22" rx="2" />
-              <path class="ln-t" d="M94 118 H376" />
-              <!-- wall behind the colonnade: edges land on the outer shaft lines -->
-              <path class="wash-n" d="M108 126 H362 V214 H108 Z" />
-              <!-- arched door, centred in the middle bay (shafts 210 | 260) -->
-              <path class="br wash-n" d="M218 214 V183 A17 17 0 0 1 252 183 V214" />
-              <!-- shafts first, run long; capitals and bases are sheet rects laid over
-              their ends so no shaft stroke crosses a capital or base -->
-              <path class="ln" d="M108 132 V208 M134 132 V208" />
-              <path class="ln" d="M184 132 V208 M210 132 V208" />
-              <path class="ln" d="M260 132 V208 M286 132 V208" />
-              <path class="ln" d="M336 132 V208 M362 132 V208" />
-              <!-- capitals -->
-              <rect class="ln sheet" x="104" y="126" width="34" height="12" rx="1.5" />
-              <rect class="ln sheet" x="180" y="126" width="34" height="12" rx="1.5" />
-              <rect class="ln sheet" x="256" y="126" width="34" height="12" rx="1.5" />
-              <rect class="ln sheet" x="332" y="126" width="34" height="12" rx="1.5" />
-              <!-- bases -->
-              <rect class="ln sheet" x="106" y="204" width="30" height="10" rx="1.5" />
-              <rect class="ln sheet" x="182" y="204" width="30" height="10" rx="1.5" />
-              <rect class="ln sheet" x="258" y="204" width="30" height="10" rx="1.5" />
-              <rect class="ln sheet" x="334" y="204" width="30" height="10" rx="1.5" />
-              <!-- stylobate and three steps, each drawn over the one above -->
-              <rect class="ln sheet" x="84" y="214" width="302" height="12" rx="2" />
-              <rect class="ln sheet" x="75" y="226" width="320" height="12" rx="2" />
-              <rect class="ln sheet" x="66" y="238" width="338" height="12" rx="2" />
-              <rect class="ln sheet" x="57" y="250" width="356" height="12" rx="2" />
-              <!-- brass moulding inside the stylobate -->
-              <path class="br-t" d="M92 220 H378" />
-            </svg>
-          </div>
+          <ProcessArtV2 step={4} />
           <p class="pc-step">{steps[3]}</p>
           <h3 class="pc-title" set:html={process[3].title} />
           <p class="pc-body" set:html={process[3].body} />
@@ -328,10 +139,6 @@ const steps = ['Step 01', 'Step 02', 'Step 03', 'Step 04'];
   .process-section {
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --pc-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    /* The paper the drawings are laid on — a touch brighter than
-       --color-paper so a frame reads as a sheet placed on the card. It is
-       also the fill behind every shape that has to occlude another. */
-    --pc-sheet: #fffdf9;
     /* A muted colour rather than a low-alpha wash: at ~20% alpha the
        caption under a disclosure composites to about 1.5:1. */
     --pc-muted: #756b57;
@@ -445,95 +252,6 @@ const steps = ['Step 01', 'Step 02', 'Step 03', 'Step 04'];
     letter-spacing: 0.05em;
     color: var(--pc-muted);
   }
-
-  /* ============================================================
-     THE DRAWINGS.
-
-     One mat and one stroke vocabulary for all four. The mat is the
-     .pc-visual box — sheet warming into cream, hairline border, the
-     14px radius the rest of the page uses. The drawing is a plain
-     inline SVG on a shared viewBox cropped close to the artwork, so it
-     fills the mat, sets the mat's height and scales with the column;
-     there is nothing here to measure and nothing to fit.
-
-     Every stroke in all four drawings is one of five classes, and the
-     colour is spent in the same order each time: navy carries the
-     subject, navy at 1.5/45% carries interior detail, and brass is
-     rationed — two or three marks per drawing at most, always on the
-     thing worth looking at (the question, the bookmark, the second
-     voice, the pediment).
-     ============================================================ */
-  .pc-visual {
-    border-radius: 14px;
-    border: 1px solid var(--color-line);
-    background: linear-gradient(180deg, var(--pc-sheet) 0%, var(--color-cream) 100%);
-    overflow: hidden;
-  }
-  .pc-art {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* Contour. */
-  .pc-art .ln {
-    fill: none;
-    stroke: var(--color-navy);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  /* Interior detail — rules, cover lines, the sheet behind. Stepped back
-     so a drawing reads as one silhouette first and its detail second.
-
-     1.8 at 60%, not 1.5 at 45%. These drawings ship at 256px in the
-     four-up and 298px on a phone, which is a scale of about 0.55: a
-     1.5 stroke lands at 0.8px and 45% of that is below the floor at
-     which anything is visible at all. The detail layer was being
-     designed at full size and then disappearing in production. Anything
-     that could not survive the correction — the book hinges, the column
-     flutes — was deleted rather than propped up. */
-  .pc-art .ln-t {
-    fill: none;
-    stroke: var(--color-navy);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    /* stroke-opacity, not opacity: several of these sit on the same
-       element as a wash fill, and element opacity would fade both. */
-    stroke-opacity: 0.6;
-  }
-  /* The accent. */
-  .pc-art .br {
-    fill: none;
-    stroke: var(--color-brass);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  /* The lighter accent, raised to 1.8 alongside .ln-t and for the same
-     reason — the spine rules, the oculus ring and the stylobate moulding
-     are all this weight. */
-  .pc-art .br-t {
-    fill: none;
-    stroke: var(--color-brasslight);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  /* Fills. Declared after the stroke classes so `class="ln sheet"` —
-     an outlined shape that has to occlude what is behind it — resolves
-     to the fill rather than to the stroke class's fill: none. */
-  .pc-art .sheet { fill: var(--pc-sheet); }
-  .pc-art .wash { fill: var(--color-gold); fill-opacity: 0.22; }
-  .pc-art .wash-n { fill: var(--color-navy); fill-opacity: 0.07; }
-  .pc-art .dot { fill: var(--color-brass); }
-  /* The question mark is the one place the vocabulary widens — at 2.4 the
-     glyph reads as a stray rule rather than as the subject of the drawing.
-     One weight across hook and tail, at the mean of the 6/4 pair it
-     replaces: a heavier hook run into a lighter tail steps at the join,
-     and a step there is the one thing the eye goes straight to. */
-  .pc-art .qm { stroke-width: 5; }
 
   /* ============================================================
      REDUCED MOTION.

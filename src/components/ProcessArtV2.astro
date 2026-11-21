@@ -1,0 +1,310 @@
+---
+/** Process illustrations for ProcessSection — one inline SVG per step.
+ *
+ * Rendered at the top of each process card: shared stage
+ * (viewBox 48 26 374 248), sized by its container, decorative only.
+ *
+ * One family, four subjects. Every drawing sits on the same gold disc
+ * with a brass hairline ring, and is built from the same vocabulary:
+ * navy 1.9 contour, navy 1.2 detail, 0.9 engraving hatch, brass for the
+ * accent, and solid navy / brass masses for weight. Gradient and symbol
+ * ids are prefixed v2s{step}- so several can share a page.
+ */
+interface Props {
+  step: 1 | 2 | 3 | 4;
+}
+const { step } = Astro.props;
+---
+
+{step === 1 && (
+  <svg class="pa2" xmlns="http://www.w3.org/2000/svg" viewBox="48 26 374 248" width="100%" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="v2s1-disc" cx=".5" cy=".38" r=".62">
+        <stop offset="0" stop-color="#e3c993" stop-opacity=".6" />
+        <stop offset="1" stop-color="#e3c993" stop-opacity=".16" />
+      </radialGradient>
+      <linearGradient id="v2s1-paper" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#faf8f3" />
+        <stop offset="1" stop-color="#f3efe6" />
+      </linearGradient>
+    </defs>
+    <circle cx="235" cy="138" r="100" fill="url(#v2s1-disc)" />
+    <circle class="ring" cx="235" cy="138" r="106" />
+    <g transform="translate(-28 0)">
+      {/* the envelope it arrived in, sealed in brass */}
+      <g transform="rotate(9 306 124)">
+        <rect class="sh" x="221" y="68" width="180" height="124" rx="3" />
+        <rect class="c p" x="216" y="62" width="180" height="124" rx="3" />
+        <path class="d" d="M217 64 L306 128 L395 64" />
+        <path class="h" d="M218 184 L278 140 M394 184 L334 140" />
+        <circle class="b bf" cx="306" cy="130" r="10" />
+        <circle class="gl" cx="306" cy="130" r="5.5" />
+      </g>
+      {/* the sheet, corner turned, carrying the question */}
+      <g transform="rotate(-5 213 147)">
+        <path class="sh" d="M143 50 H267 L293 76 V256 H143 Z" />
+        <path class="c" style="fill:url(#v2s1-paper)" d="M138 44 H262 L288 70 V250 H138 Z" />
+        <path class="c wn" d="M262 44 V70 H288 Z" />
+        <path class="h" d="M266 75 H284 M270 80 H284 M275 85 H284" />
+        <path class="bt" d="M158 64 H198" />
+        <path class="d" d="M158 71 H182" />
+        <g transform="translate(75 -6) scale(.8)">
+          <path class="b qm" d="M140.8 150 A36 36 0 1 1 192.5 161.2 C177.1 172 173.2 185.2 173.2 204" />
+          <circle class="bf" cx="173.2" cy="228" r="6.5" />
+        </g>
+        <path class="d" d="M160 204 H266 M160 217 H266 M160 230 H224" />
+      </g>
+      {/* the pen */}
+      <g transform="translate(250 238) rotate(-38)">
+        <path class="psh" d="M10 9 H148" />
+        <path class="b gf" d="M0 0 C9 -2 16 -6.5 27 -6.5 V6.5 C16 6.5 9 2 0 0 Z" />
+        <path class="bt" d="M3 0 H18" />
+        <circle class="bf" cx="20" cy="0" r="1.5" />
+        <path class="c df" d="M27 -5.5 H46 V5.5 H27 Z" />
+        <rect class="c nf" x="46" y="-7.5" width="66" height="15" rx="1.5" />
+        <path class="hl" d="M51 -3.5 H106" />
+        <rect class="b gf" x="112" y="-7.5" width="6" height="15" />
+        <path class="c nf" d="M118 -7.5 H140 C147 -7.5 151 -3.5 151 0 C151 3.5 147 7.5 140 7.5 H118 Z" />
+        <path class="hl" d="M122 -3.5 H139" />
+      </g>
+    </g>
+  </svg>
+)}
+
+{step === 2 && (
+  <svg class="pa2" xmlns="http://www.w3.org/2000/svg" viewBox="48 26 374 248" width="100%" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="v2s2-disc" cx=".5" cy=".38" r=".62">
+        <stop offset="0" stop-color="#e3c993" stop-opacity=".6" />
+        <stop offset="1" stop-color="#e3c993" stop-opacity=".16" />
+      </radialGradient>
+      <linearGradient id="v2s2-folder" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e3c993" />
+        <stop offset="1" stop-color="#f3efe6" />
+      </linearGradient>
+    </defs>
+    <circle cx="235" cy="138" r="100" fill="url(#v2s2-disc)" />
+    <circle class="ring" cx="235" cy="138" r="106" />
+    <ellipse class="sh" cx="225" cy="252" rx="172" ry="6" />
+    <path class="h" d="M96 257 H372 M130 262 H338 M176 267 H292" />
+    {/* the file, standing behind */}
+    <g transform="rotate(-5 200 110)">
+      <rect class="c p" x="146" y="44" width="118" height="120" rx="2" />
+      <path class="d" d="M160 58 H250 M160 68 H250 M160 78 H216" />
+      <path class="c" style="fill:url(#v2s2-folder)" d="M128 84 H190 L198 73 H242 L248 84 H278 V176 H128 Z" />
+      <rect class="bt p" x="172" y="106" width="62" height="18" rx="1.5" />
+      <path class="d" d="M182 115 H224" />
+      <path class="h" d="M236 170 L272 134 M248 170 L272 146 M260 170 L272 158" />
+    </g>
+    {/* three volumes, seen from the tail edge */}
+    <path class="c cf" d="M306 156 H94 C85 156 82 162 82 170 C82 178 85 184 94 184 H306 Z" />
+    <path class="d p" d="M302 161 H96 C91 164 91 176 96 179 H302 Z" />
+    <path class="h" d="M100 166 H300 M99 170 H300 M100 174 H300" />
+    <path class="b bf" d="M336 184 H104 C95 184 92 191 92 200 C92 209 95 216 104 216 H336 Z" />
+    <path class="d p" d="M332 189 H106 C101 193 101 207 106 211 H332 Z" />
+    <path class="h" d="M110 195 H330 M109 200 H330 M110 205 H330" />
+    <path class="c nf" d="M350 216 H82 C73 216 70 223 70 233 C70 243 73 250 82 250 H350 Z" />
+    <path class="d p" d="M346 221 H84 C79 225 79 241 84 245 H346 Z" />
+    <path class="h" d="M88 227 H344 M87 233 H344 M88 239 H344" />
+    <path class="b gf" d="M130 211 V240 L136 234 L142 240 V211 Z" />
+    {/* the glass */}
+    <path class="hdl" d="M347 211 L380 244" />
+    <path class="fer" d="M343 207 L352 216" />
+    <circle class="lens" cx="322" cy="186" r="31" />
+    <circle class="c" cx="322" cy="186" r="33" />
+    <circle class="b rim" cx="322" cy="186" r="29.5" />
+    <path class="shine" d="M302 180 A21 21 0 0 1 316 166" />
+  </svg>
+)}
+
+{step === 3 && (
+  <svg class="pa2" xmlns="http://www.w3.org/2000/svg" viewBox="48 26 374 248" width="100%" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="v2s3-disc" cx=".5" cy=".38" r=".62">
+        <stop offset="0" stop-color="#e3c993" stop-opacity=".6" />
+        <stop offset="1" stop-color="#e3c993" stop-opacity=".16" />
+      </radialGradient>
+      <linearGradient id="v2s3-light" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#faf8f3" stop-opacity=".95" />
+        <stop offset="1" stop-color="#faf8f3" stop-opacity=".1" />
+      </linearGradient>
+    </defs>
+    <circle cx="235" cy="138" r="100" fill="url(#v2s3-disc)" />
+    <circle class="ring" cx="235" cy="138" r="106" />
+    <ellipse class="sh" cx="235" cy="252" rx="172" ry="6" />
+    <path class="h" d="M96 257 H374 M132 262 H338 M178 267 H292" />
+    {/* the lamp over the table, and its light */}
+    <path d="M213 82 L152 196 H318 L257 82 Z" fill="url(#v2s3-light)" />
+    <path class="d" d="M235 26 V58" />
+    <path class="gl" d="M226 82 A9 7 0 0 0 244 82 Z" />
+    <path class="b gf" d="M207 82 C207 66 220 58 235 58 C250 58 263 66 263 82 Z" />
+    <path class="bt" d="M213 76 H257" />
+    {/* the table, set for two */}
+    <path class="c p" d="M229 204 L231 241 H239 L241 204 Z" />
+    <path class="c nf" d="M198 250 C203 242 220 240 235 240 C250 240 267 242 272 250 Z" />
+    <rect class="c nf" x="156" y="196" width="158" height="8" rx="2" />
+    <path class="c p" d="M206 196 V189 H264 V196" />
+    <path class="d" d="M206 192.5 H264" />
+    <path class="b" d="M218 186.2 H252" />
+    <path class="c p" d="M229 186 V176 C229 172 232 171 232 167 V163 H238 V167 C238 171 241 172 241 176 V186" transform="translate(-36 10)" />
+    <path class="h" d="M194 190 H204" />
+    <path class="d p" d="M170 196 V183 H180 V196 M282 196 V183 H292 V196" />
+    <path class="h" d="M171 189 H179 M283 189 H291" />
+    {/* the two chairs: one navy, one brass */}
+    <path class="c nf" d="M82 214 C78 184 75 154 79 128 C80.5 120 92 120 93.5 128 C95 152 98 182 101 200 H140 C147 200 147 214 140 214 Z" />
+    <path class="hl" d="M85.5 204 C82.5 180 80.5 154 83.5 132 M104 204.5 H139" />
+    <path class="c" d="M90 214 L84 250 M134 214 L139 250" />
+    <path class="d" d="M87 235 H137" />
+    <path class="c arm" d="M98 172 H126 C132 172 133 177 132 181 L129 199" />
+    <g transform="translate(470 0) scale(-1 1)">
+      <path class="b bf" d="M82 214 C78 184 75 154 79 128 C80.5 120 92 120 93.5 128 C95 152 98 182 101 200 H140 C147 200 147 214 140 214 Z" />
+      <path class="hl" d="M85.5 204 C82.5 180 80.5 154 83.5 132 M104 204.5 H139" />
+      <path class="c" d="M90 214 L84 250 M134 214 L139 250" />
+      <path class="d" d="M87 235 H137" />
+      <path class="b arm" d="M98 172 H126 C132 172 133 177 132 181 L129 199" />
+    </g>
+  </svg>
+)}
+
+{step === 4 && (
+  <svg class="pa2" xmlns="http://www.w3.org/2000/svg" viewBox="48 26 374 248" width="100%" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="v2s4-disc" cx=".5" cy=".38" r=".62">
+        <stop offset="0" stop-color="#e3c993" stop-opacity=".6" />
+        <stop offset="1" stop-color="#e3c993" stop-opacity=".16" />
+      </radialGradient>
+      <linearGradient id="v2s4-wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#16243d" stop-opacity=".34" />
+        <stop offset="1" stop-color="#16243d" stop-opacity=".1" />
+      </linearGradient>
+      <linearGradient id="v2s4-tymp" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#faf8f3" />
+        <stop offset="1" stop-color="#e3c993" />
+      </linearGradient>
+    </defs>
+    <circle cx="235" cy="138" r="100" fill="url(#v2s4-disc)" />
+    <circle class="ring" cx="235" cy="138" r="106" />
+    <ellipse class="sh" cx="235" cy="252" rx="180" ry="6" />
+    <path class="h" d="M96 257 H374 M132 262 H338 M178 267 H292" />
+    {/* pediment, with the scales in the tympanum */}
+    <circle class="bf" cx="235" cy="37" r="3.4" />
+    <path class="c p" d="M82 98 L235 40 L388 98 Z" />
+    <path class="bt" style="fill:url(#v2s4-tymp)" d="M114 92.5 L235 47.5 L356 92.5 Z" />
+    <path class="b" d="M235 60 V86 M216 66 H254 M227 86 H243" />
+    <path class="bt" d="M216 66 L210 78 M216 66 L222 78 M254 66 L248 78 M254 66 L260 78" />
+    <path class="b gf" d="M208 78 A8 5 0 0 0 224 78 Z M246 78 A8 5 0 0 0 262 78 Z" />
+    {/* entablature */}
+    <rect class="c p" x="90" y="98" width="290" height="20" rx="1.5" />
+    <path class="dent" d="M97 103.5 H374" />
+    <path class="d" d="M92 110 H378" />
+    {/* the wall in shadow behind the colonnade */}
+    <rect class="p" x="102" y="118" width="266" height="98" />
+    <rect x="102" y="118" width="266" height="98" fill="url(#v2s4-wall)" />
+    <path class="d wn2" d="M128 150 H142 V190 H128 Z M178 150 H192 V190 H178 Z M278 150 H292 V190 H278 Z M328 150 H342 V190 H328 Z" />
+    <path class="c nf" d="M222 216 V167 A13 13 0 0 1 248 167 V216 Z" />
+    <path class="bt" d="M235 155 V216" />
+    <g transform="translate(110 0)">
+        <rect class="c p" x="-8" y="124" width="16" height="86" />
+        <rect class="wn2" x="2.5" y="125" width="4.6" height="84" />
+        <rect class="wn2" x="-7" y="125" width="14" height="7" />
+        <path class="h" d="M-3.5 134 V206 M.5 134 V206" />
+        <rect class="c p" x="-11" y="118" width="22" height="7" rx="1" />
+        <rect class="c p" x="-11" y="209" width="22" height="7" rx="1" />
+      </g>
+    <g transform="translate(160 0)">
+        <rect class="c p" x="-8" y="124" width="16" height="86" />
+        <rect class="wn2" x="2.5" y="125" width="4.6" height="84" />
+        <rect class="wn2" x="-7" y="125" width="14" height="7" />
+        <path class="h" d="M-3.5 134 V206 M.5 134 V206" />
+        <rect class="c p" x="-11" y="118" width="22" height="7" rx="1" />
+        <rect class="c p" x="-11" y="209" width="22" height="7" rx="1" />
+      </g>
+    <g transform="translate(210 0)">
+        <rect class="c p" x="-8" y="124" width="16" height="86" />
+        <rect class="wn2" x="2.5" y="125" width="4.6" height="84" />
+        <rect class="wn2" x="-7" y="125" width="14" height="7" />
+        <path class="h" d="M-3.5 134 V206 M.5 134 V206" />
+        <rect class="c p" x="-11" y="118" width="22" height="7" rx="1" />
+        <rect class="c p" x="-11" y="209" width="22" height="7" rx="1" />
+      </g>
+    <g transform="translate(260 0)">
+        <rect class="c p" x="-8" y="124" width="16" height="86" />
+        <rect class="wn2" x="2.5" y="125" width="4.6" height="84" />
+        <rect class="wn2" x="-7" y="125" width="14" height="7" />
+        <path class="h" d="M-3.5 134 V206 M.5 134 V206" />
+        <rect class="c p" x="-11" y="118" width="22" height="7" rx="1" />
+        <rect class="c p" x="-11" y="209" width="22" height="7" rx="1" />
+      </g>
+    <g transform="translate(310 0)">
+        <rect class="c p" x="-8" y="124" width="16" height="86" />
+        <rect class="wn2" x="2.5" y="125" width="4.6" height="84" />
+        <rect class="wn2" x="-7" y="125" width="14" height="7" />
+        <path class="h" d="M-3.5 134 V206 M.5 134 V206" />
+        <rect class="c p" x="-11" y="118" width="22" height="7" rx="1" />
+        <rect class="c p" x="-11" y="209" width="22" height="7" rx="1" />
+      </g>
+    <g transform="translate(360 0)">
+        <rect class="c p" x="-8" y="124" width="16" height="86" />
+        <rect class="wn2" x="2.5" y="125" width="4.6" height="84" />
+        <rect class="wn2" x="-7" y="125" width="14" height="7" />
+        <path class="h" d="M-3.5 134 V206 M.5 134 V206" />
+        <rect class="c p" x="-11" y="118" width="22" height="7" rx="1" />
+        <rect class="c p" x="-11" y="209" width="22" height="7" rx="1" />
+      </g>
+    {/* the steps, and the runner up the middle */}
+    <rect class="c p" x="86" y="216" width="298" height="11" rx="1" />
+    <rect class="c p" x="74" y="227" width="322" height="11.5" rx="1" />
+    <rect class="c p" x="62" y="238.5" width="346" height="11.5" rx="1" />
+    <path class="h" d="M92 223.5 H378 M80 235 H390 M68 246.5 H402" />
+    <path class="run" d="M218 216 H252 V250 H218 Z" />
+    <path class="d" d="M218 227 H252 M218 238.5 H252" />
+    <path class="b" d="M218 216 V250 M252 216 V250" />
+  </svg>
+)}
+
+<style>
+  .pa2 {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Strokes. */
+  .pa2 .c,
+  .pa2 .d,
+  .pa2 .h,
+  .pa2 .b,
+  .pa2 .bt,
+  .pa2 .ring {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pa2 .c { stroke: #16243d; stroke-width: 1.9; }
+  .pa2 .d { stroke: #16243d; stroke-width: 1.2; stroke-opacity: 0.6; }
+  .pa2 .h { stroke: #16243d; stroke-width: 0.9; stroke-opacity: 0.38; }
+  .pa2 .b { stroke: #9c7a3c; stroke-width: 1.9; }
+  .pa2 .bt { stroke: #9c7a3c; stroke-width: 1.2; }
+  .pa2 .ring { stroke: #c9a253; stroke-width: 0.9; stroke-opacity: 0.6; }
+  .pa2 .qm { stroke-width: 5; }
+  .pa2 .arm { stroke-width: 3.2; }
+  .pa2 .dent { fill: none; stroke: #16243d; stroke-width: 3; stroke-opacity: 0.5; stroke-dasharray: 3 4; }
+  .pa2 .hl { fill: none; stroke: #f3efe6; stroke-width: 1.2; stroke-opacity: 0.5; stroke-linecap: round; }
+  .pa2 .shine { fill: none; stroke: #faf8f3; stroke-width: 2.4; stroke-linecap: round; }
+  .pa2 .psh { fill: none; stroke: #16243d; stroke-width: 9; stroke-opacity: 0.09; stroke-linecap: round; }
+  .pa2 .hdl { fill: none; stroke: #16243d; stroke-width: 10; stroke-linecap: round; }
+  .pa2 .fer { fill: none; stroke: #c9a253; stroke-width: 10; }
+  .pa2 .rim { stroke-width: 2.6; }
+  /* Fills — after the strokes so `class="c p"` keeps its fill. */
+  .pa2 .p { fill: #faf8f3; }
+  .pa2 .cf { fill: #f3efe6; }
+  .pa2 .nf { fill: #16243d; }
+  .pa2 .df { fill: #101b30; }
+  .pa2 .bf { fill: #9c7a3c; }
+  .pa2 .gf { fill: #c9a253; }
+  .pa2 .gl { fill: #e3c993; }
+  .pa2 .wn { fill: #16243d; fill-opacity: 0.1; }
+  .pa2 .wn2 { fill: #16243d; fill-opacity: 0.13; }
+  .pa2 .sh { fill: #16243d; fill-opacity: 0.09; }
+  .pa2 .lens { fill: #faf8f3; fill-opacity: 0.62; }
+  .pa2 .run { fill: #c9a253; fill-opacity: 0.75; }
+</style>
